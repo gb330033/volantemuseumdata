@@ -39,7 +39,7 @@ A product file is a single JSON file named after the product's ID (e.g. `vanguar
 
 ### Product Template
 
-See [`product-template.json`](product-template.json) for a fully filled-out example.
+See [`product_template.json`](product_template.json) for a fully filled-out example.
 
 ---
 
