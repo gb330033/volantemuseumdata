@@ -1,0 +1,54 @@
+{
+  "_instructions": "Remove this line before submitting. Every field below should be filled in. Use empty strings (\"\") or empty arrays ([]) for fields you don't know yet — do not delete fields.",
+
+  "id": "example-jacket",
+  "_id_note": "Lowercase letters and hyphens only. Must be unique across the entire archive. Must match this filename exactly (without .json).",
+
+  "name": "Example Jacket",
+  "_name_note": "Full display name shown on the site.",
+
+  "code": "EXJ",
+  "_code_note": "Three letter, all-caps product code. Used to match this product to color variants.",
+
+  "collection": "Augment",
+  "_collection_note": "Name of the primary collection this product belongs to. If the product is in a sub-collection (e.g. 'Licensed - Star Trek'), be sure to list both the top-level and sub collections.",
+
+  "type": "Short Jacket",
+  "_type_note": "Garment category. Examples: Short Jacket, Mid-Length, Long Coat, Hoodie, Vest, Shirt, Gear, etc.",
+
+  "fit": "Flex",
+  "_fit_note": "How the garment fits. One of: True (true to size), Flex (stretch/athletic), Gear (outerwear/layering). Leave blank if unknown.",
+
+  "cut": ["Straight", "Curvy"],
+  "_cut_note": "Available cuts for a product. Values: Straight, Curvy, Unifit. Use an array even for one value: [\"Straight\"].",
+
+  "releaseYear": 2024,
+  "_releaseYear_note": "The year the product was first released, as a four-digit number (e.g. 2023). Use UNR-#### (e.g. UNR-2026) if a product was never officially released. The year in this case will be when it was first seen, aka. the 'Revealed' year.",
+
+  "description": "A lightweight, packable jacket designed for urban exploration with a clean asymmetric silhouette.",
+  "_description_note": "One to two sentences describing the product.",
+
+  "features": [
+    "Asymmetrical front zipper",
+    "Two interior zippered pockets",
+    "Packable hood",
+    "Water-resistant shell"
+  ],
+  "_features_note": "List of notable features. Each is a separate string in the array.",
+
+  "materials": "100% nylon shell, mesh lining",
+  "_materials_note": "Material composition of the garment.",
+
+  "care-instructions": "Machine wash cold, hang dry",
+  "_care-instructions_note": "How to care for the garment.",
+
+  "colorwayIds": [
+    "midnight-fog",
+    "mercenary",
+    "devils-fury"
+  ],
+  "_colorwayIds_note": "The names of every colorway this product was made in.",
+
+  "additionalCollections": [],
+  "_additionalCollections_note": "Optional. Extra collections this product should also appear in beyond its primary one. Only used for 'Unreleased' products."
+}
