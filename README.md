@@ -26,15 +26,15 @@ A product file is a single JSON file named after the product's ID (e.g. `vanguar
 | `id` | A short, unique identifier for this product. Use lowercase letters and hyphens only (e.g. `vanguard-jacket`). This must be unique across the entire archive. |
 | `name` | The full display name shown on the site (e.g. `Vanguard Jacket`). |
 | `code` | A 3 letter product code (e.g. `VJK`). Used to match this product to color variants. |
-| `type` | The garment category (e.g. `Short Jacket`, `Hoodie`, `Vest`, `Long Coat`). |
-| `fit` | How the garment fits. One of: `True` (true to size), `Flex` (stretch/athletic), `Gear` (outerwear/layering). Leave blank if unknown. |
-| `cut` | The available cuts for this garment. Values: `Straight`, `Curvy`, `Unifit`. Use an array even if there is only one (e.g. `["Curvy"]`). |
-| `releaseYear` | The year the product was first released, as a four-digit number (e.g. `2023`). Use UNR-#### (e.g. `UNR-2026`) if a product was never officially released. The year in this case will be when it was first seen, aka. the "Revealed" year. |
+| `type` | The garment category. Known values: `Accessory`, `Cape`, `Dress`, `Gear`, `Hoodie`, `Jacket`, `Knitwear`, `Long Coat`, `Mask`, `Mid-Length`, `Pants`, `Pet`, `Shirt`, `Short Jacket`, `Sweater`, `Sweatshirt`, `T-Shirt`, `Vest`. |
+| `fit` | How the garment fits. Use `Flex` for stretch or athletic garments. Leave blank (`""`) for bags, accessories, and gear. |
+| `cut` | The available cuts for this garment. Known values: `Straight`, `Curvy`, `Unifit`. Use a list even if there is only one (e.g. `["Curvy"]`). |
+| `releaseYear` | The year the product was first released, as a four-digit number (e.g. `2023`). |
 | `description` | A one to two sentence description of the garment. |
 | `features` | A list of notable features (e.g. `"Zippered pockets"`, `"Weather resistant"`). Each feature is a separate item in the array. |
 | `materials` | The material composition (e.g. `98% cotton, 2% spandex`). |
 | `care-instructions` | How to care for the garment (e.g. `Machine wash cold`, `Dry clean only`). |
-| `colorways` | The names of every colorway this product was offered in. |
+| `colorwayIds` | The IDs of every colorway this product was offered in. These must exactly match the `id` fields of existing colorway files (e.g. `["midnight-fog", "mercenary"]`). |
 | `additionalCollections` | Optional. If this product should also appear in a second collection page beyond its primary one, list those collection IDs here. The product's URL and breadcrumbs always point to its primary collection. Sub-collections use a slash (e.g. `"licensed/tmnt"`). |
 
 ### Product Template
@@ -63,10 +63,10 @@ Each colorway has up to five color slots: **primary**, **secondary**, **tertiary
 | Field pattern | What it means |
 |---------------|---------------|
 | `primary` | The human-readable color name for the main fabric (e.g. `Navy`, `Charcoal`, `Port`). |
-| `primaryHex` | A hex color code for the primary fabric (e.g. `#eb7611`). |
-| `primaryTexture` | The primary material texture, if meaningfully unique. This value may be omitted. |
+| `primaryHex` | A hex color code for the primary fabric (e.g. `#eb7611`). Must include the `#` symbol. |
+| `primaryTexture` | The material or weave type for the primary fabric. Known values: `canvas`, `poly-knit`, `stretch-cotton`, `nylon`, `hex`, `paw`, `thread`, `metal`. Leave blank if unknown. |
 
-The same pattern applies to `secondary`, `tertiary`, `thread`, and `hardware`. 
+The same pattern applies to `secondary`, `tertiary`, `thread`, and `hardware`.
 
 ### Variants
 

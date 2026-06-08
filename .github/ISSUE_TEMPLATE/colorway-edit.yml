@@ -1,0 +1,70 @@
+name: Suggest a colorway edit
+description: Suggest a correction or addition to an existing colorway's data
+title: "[Colorway Edit] "
+labels: ["colorway-edit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the archive! Please fill out as much detail as you can.
+        Refer to the [contribution guide](https://github.com/gb330033/volantemuseumdata/blob/main/README.md) and [colorway template](https://github.com/gb330033/volantemuseumdata/blob/main/colorway-template.json) for field definitions.
+
+  - type: input
+    id: colorway-id
+    attributes:
+      label: Colorway ID
+      description: The kebab-case ID of the colorway — matches the filename without `.json`.
+      placeholder: e.g. midnight-black
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: fields
+    attributes:
+      label: Which field(s) need updating?
+      description: Check all that apply.
+      options:
+        - label: Name
+        - label: Abbreviation
+        - label: Description
+        - label: Primary color / hex / texture
+        - label: Secondary color / hex / texture
+        - label: Tertiary color / hex / texture
+        - label: Thread
+        - label: Hardware
+        - label: Variant details
+
+  - type: textarea
+    id: current-value
+    attributes:
+      label: Current value
+      description: Copy the relevant JSON field(s) exactly as they appear in the current data.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested-value
+    attributes:
+      label: Suggested value
+      description: What should the field(s) say instead?
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source (Wayback Machine URL)
+      description: >
+        Provide a link to an archived page on the
+        [Wayback Machine](https://web.archive.org) that supports this edit.
+        URLs must begin with `https://web.archive.org/`.
+      placeholder: https://web.archive.org/web/...
+    validations:
+      required: true
+      pattern: "^https://web\\.archive\\.org/.*"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Anything else relevant to this edit?

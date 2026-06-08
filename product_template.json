@@ -11,19 +11,19 @@
   "_code_note": "Three letter, all-caps product code. Used to match this product to color variants.",
 
   "collection": "Augment",
-  "_collection_note": "Name of the primary collection this product belongs to. If the product is in a sub-collection (e.g. 'Licensed - Star Trek'), be sure to list both the top-level and sub collections.",
+  "_collection_note": "For reference only — not used by the site directly. The name of the primary collection this product belongs to (e.g. 'Augment', 'Signature', 'Operator System'). If the product is in a licensed sub-collection, note the full name (e.g. 'Licensed - Star Trek').",
 
   "type": "Short Jacket",
-  "_type_note": "Garment category. Examples: Short Jacket, Mid-Length, Long Coat, Hoodie, Vest, Shirt, Gear, etc.",
+  "_type_note": "Garment category. Known values: Accessory, Cape, Dress, Gear, Hoodie, Jacket, Knitwear, Long Coat, Mask, Mid-Length, Pants, Pet, Shirt, Short Jacket, Sweater, Sweatshirt, T-Shirt, Vest.",
 
   "fit": "Flex",
-  "_fit_note": "How the garment fits. One of: True (true to size), Flex (stretch/athletic), Gear (outerwear/layering). Leave blank if unknown.",
+  "_fit_note": "How the garment fits. Use 'Flex' for stretch or athletic garments. Leave blank for bags, accessories, and gear.",
 
   "cut": ["Straight", "Curvy"],
   "_cut_note": "Available cuts for a product. Values: Straight, Curvy, Unifit. Use an array even for one value: [\"Straight\"].",
 
   "releaseYear": 2024,
-  "_releaseYear_note": "The year the product was first released, as a four-digit number (e.g. 2023). Use UNR-#### (e.g. UNR-2026) if a product was never officially released. The year in this case will be when it was first seen, aka. the 'Revealed' year.",
+  "_releaseYear_note": "The year the product was first released, as a four-digit number (e.g. 2023).",
 
   "description": "A lightweight, packable jacket designed for urban exploration with a clean asymmetric silhouette.",
   "_description_note": "One to two sentences describing the product.",
@@ -47,7 +47,7 @@
     "mercenary",
     "devils-fury"
   ],
-  "_colorwayIds_note": "The names of every colorway this product was made in.",
+  "_colorwayIds_note": "The IDs of every colorway this product was made in. Each ID must exactly match the 'id' field of a real colorway file.",
 
   "additionalCollections": [],
   "_additionalCollections_note": "Optional. Extra collections this product should also appear in beyond its primary one. Only used for 'Unreleased' products."

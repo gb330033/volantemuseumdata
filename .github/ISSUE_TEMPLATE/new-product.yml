@@ -1,0 +1,133 @@
+name: Suggest a new product
+description: Suggest adding a product that isn't in the archive yet
+title: "[New Product] "
+labels: ["new-product"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, please check the [existing data](https://github.com/gb330033/volantemuseumdata) to make sure this product isn't already archived.
+        Refer to the [contribution guide](https://github.com/gb330033/volantemuseumdata/blob/main/README.md) and [product template](https://github.com/gb330033/volantemuseumdata/blob/main/product_template.json) for field definitions.
+
+  - type: input
+    id: product-name
+    attributes:
+      label: Product name
+      description: The full name of the product.
+      placeholder: e.g. Vanguard Jacket
+    validations:
+      required: true
+
+  - type: dropdown
+    id: product-type
+    attributes:
+      label: Product type
+      options:
+        - Short Jacket
+        - Mid-Length
+        - Long Coat
+        - Vest
+        - Hoodie
+        - Shirt
+        - T-Shirt
+        - Pants
+        - Gear
+        - Dress
+        - Cape
+        - Pet
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: release-year
+    attributes:
+      label: Release year (or reveal year, if the product was never released)
+      description: >
+        The 4-digit year the product was released. If the product was never released for sale,
+        enter the year it was first publicly revealed instead.
+      placeholder: e.g. 2021
+    validations:
+      required: true
+
+  - type: dropdown
+    id: collection
+    attributes:
+      label: Collection
+      description: >
+        Select the primary collection this product belongs to.
+        Products that were announced or shown but never released for sale should use "Unreleased".
+      options:
+        - Signature
+        - Operator System
+        - Augment
+        - Heroes and Villains
+        - Birds of Prey
+        - Mask
+        - Novus Noir
+        - Offworld
+        - Collaborations
+        - Licensed
+        - Unreleased
+    validations:
+      required: true
+
+  - type: input
+    id: sub-collection
+    attributes:
+      label: Sub-collection (if applicable)
+      description: >
+        Only some collections have sub-collections — leave blank if not applicable.
+        Examples: Novus Noir → Ethereal; Offworld → Ninja; Licensed → Assassin's Creed, TMNT, God of War, etc.; Unreleased → Legends of Time, ATLA.
+      placeholder: e.g. Ethereal
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A description of the product.
+    validations:
+      required: true
+
+  - type: textarea
+    id: features
+    attributes:
+      label: Features
+      description: Notable product features, one per line.
+      placeholder: "YKK zippers\nInner storm flap\nHidden inner pockets"
+
+  - type: textarea
+    id: materials
+    attributes:
+      label: Materials
+      description: Material composition (fabric names and percentages if known).
+      placeholder: "100% Waxed Cotton Shell\n80% Polyester / 20% Wool Lining"
+
+  - type: textarea
+    id: colorways
+    attributes:
+      label: Known colorways
+      description: List all known colorways for this product, one per line.
+      placeholder: "Midnight Black\nStealth Olive"
+
+  - type: input
+    id: source
+    attributes:
+      label: Source (Wayback Machine URL)
+      description: >
+        Provide a link to an archived page on the
+        [Wayback Machine](https://web.archive.org) that supports this addition.
+        URLs must begin with `https://web.archive.org/`.
+      placeholder: https://web.archive.org/web/...
+    validations:
+      required: true
+      pattern: "^https://web\\.archive\\.org/.*"
+
+  - type: textarea
+    id: json-draft
+    attributes:
+      label: JSON draft (optional)
+      description: >
+        If you're comfortable with JSON, paste a best-effort draft using
+        [product_template.json](https://github.com/gb330033/volantemuseumdata/blob/main/product_template.json) as a guide.
+      render: json

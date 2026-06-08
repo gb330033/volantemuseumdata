@@ -1,0 +1,51 @@
+{
+  "_instructions": "Remove this line before submitting. Every field below should be filled in. Use empty strings (\"\") or empty arrays ([]) for fields you don't know yet — do not delete fields.",
+
+  "id": "example-colorway",
+  "_id_note": "Lowercase letters and hyphens only. Must be unique across all colorways. Must match this filename exactly (without .json).",
+
+  "name": "Example Colorway",
+  "_name_note": "Full display name shown on the site.",
+
+  "abbreviation": "EXC",
+  "_abbreviation_note": "A 3-character short code, all caps, unique to this colorway (e.g. 'MDN', 'BKO'). Shown in the page subtitle.",
+
+  "description": "Navy with gray accents and black topstitching.",
+  "_description_note": "A one-line description, generally following the pattern: PRIMARY with SECONDARY and THREAD topstitching.",
+
+  "primary": "Navy",
+  "primaryHex": "#073763",
+  "primaryTexture": "canvas",
+  "_primary_note": "The main fabric color. 'primaryHex' is the hex color code (must include #). 'primaryTexture' is the weave or material type.",
+
+  "secondary": "Charcoal",
+  "secondaryHex": "#444444",
+  "secondaryTexture": "canvas",
+  "_secondary_note": "The accent or contrast fabric color. Follow the same pattern as primary.",
+
+  "tertiary": "",
+  "tertiaryHex": "",
+  "tertiaryTexture": "",
+  "_tertiary_note": "A third fabric color, if used. Leave all three blank if the colorway only uses two fabrics.",
+
+  "thread": "Black",
+  "threadHex": "#000000",
+  "threadTexture": "thread",
+  "_thread_note": "The topstitching or thread color. 'threadTexture' is almost always 'thread'.",
+
+  "hardware": "Black",
+  "hardwareHex": "#000000",
+  "hardwareTexture": "metal",
+  "_hardware_note": "The zipper pulls, snaps, and other hardware color. 'hardwareTexture' is almost always 'metal'. Leave blank if the garment has no hardware.",
+
+  "variants": [
+    {
+      "code": "EXJ",
+      "name": "Example Jacket",
+      "_variant_note": "Remove this note field before submitting. Add a variant when this colorway looks different on a specific product — different fabric, hardware, etc. 'code' must exactly match that product's 'code' field. Only include fields that differ from the base colorway above.",
+      "primaryTexture": "poly-knit",
+      "secondaryTexture": "poly-knit"
+    }
+  ],
+  "_variants_note": "Only fill in 'variants' if this colorway looks noticeably different on a specific product. Leave as an empty array ([]) if the colorway is the same across all products."
+}

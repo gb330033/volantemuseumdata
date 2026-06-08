@@ -1,0 +1,78 @@
+name: Suggest a new colorway
+description: Suggest adding a colorway that isn't in the archive yet
+title: "[New Colorway] "
+labels: ["new-colorway"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing, please check the [existing data](https://github.com/gb330033/volantemuseumdata) to make sure this colorway isn't already archived.
+        Refer to the [contribution guide](https://github.com/gb330033/volantemuseumdata/blob/main/README.md) and [colorway template](https://github.com/gb330033/volantemuseumdata/blob/main/colorway-template.json) for field definitions.
+
+  - type: input
+    id: colorway-name
+    attributes:
+      label: Colorway name
+      description: The full name of the colorway.
+      placeholder: e.g. Midnight Black
+    validations:
+      required: true
+
+  - type: input
+    id: abbreviation
+    attributes:
+      label: Abbreviation (optional)
+      description: A 3-character abbreviation for the colorway, if known.
+      placeholder: e.g. MBK
+
+  - type: textarea
+    id: associated-products
+    attributes:
+      label: Associated products
+      description: Which product(s) does this colorway appear on? List one per line, using product names or kebab-case IDs if known.
+      placeholder: "Vanguard Jacket\nVanguard Vest"
+    validations:
+      required: true
+
+  - type: textarea
+    id: color-description
+    attributes:
+      label: Color description
+      description: Describe the primary, secondary, and tertiary colors. Include hex values if known.
+      placeholder: "Primary: Black (#1A1A1A)\nSecondary: Gunmetal Grey (#4A4A4A)\nTertiary: N/A"
+    validations:
+      required: true
+
+  - type: input
+    id: thread
+    attributes:
+      label: Thread color (optional)
+      placeholder: e.g. Black
+
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware finish (optional)
+      placeholder: e.g. Gunmetal
+
+  - type: input
+    id: source
+    attributes:
+      label: Source (Wayback Machine URL)
+      description: >
+        Provide a link to an archived page on the
+        [Wayback Machine](https://web.archive.org) that supports this addition.
+        URLs must begin with `https://web.archive.org/`.
+      placeholder: https://web.archive.org/web/...
+    validations:
+      required: true
+      pattern: "^https://web\\.archive\\.org/.*"
+
+  - type: textarea
+    id: json-draft
+    attributes:
+      label: JSON draft (optional)
+      description: >
+        If you're comfortable with JSON, paste a best-effort draft using
+        [colorway-template.json](https://github.com/gb330033/volantemuseumdata/blob/main/colorway-template.json) as a guide.
+      render: json

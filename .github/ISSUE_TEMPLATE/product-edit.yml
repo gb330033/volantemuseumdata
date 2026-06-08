@@ -1,0 +1,73 @@
+name: Suggest a product edit
+description: Suggest a correction or addition to an existing product's data
+title: "[Product Edit] "
+labels: ["product-edit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the archive! Please fill out as much detail as you can.
+        Refer to the [contribution guide](https://github.com/gb330033/volantemuseumdata/blob/main/README.md) and [product template](https://github.com/gb330033/volantemuseumdata/blob/main/product_template.json) for field definitions.
+
+  - type: input
+    id: product-id
+    attributes:
+      label: Product ID
+      description: The kebab-case ID of the product — matches the filename without `.json`.
+      placeholder: e.g. vanguard-jacket
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: fields
+    attributes:
+      label: Which field(s) need updating?
+      description: Check all that apply.
+      options:
+        - label: Name
+        - label: Product code
+        - label: Type / fit / cut
+        - label: Release year
+        - label: Description
+        - label: Features
+        - label: Materials
+        - label: Care instructions
+        - label: Colorway references
+        - label: Additional collections
+
+  - type: textarea
+    id: current-value
+    attributes:
+      label: Current value
+      description: Copy the relevant JSON field(s) exactly as they appear in the current data.
+      placeholder: '"releaseYear": 2020'
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested-value
+    attributes:
+      label: Suggested value
+      description: What should the field(s) say instead?
+      placeholder: '"releaseYear": 2019'
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source (Wayback Machine URL)
+      description: >
+        Provide a link to an archived page on the
+        [Wayback Machine](https://web.archive.org) that supports this edit.
+        URLs must begin with `https://web.archive.org/`.
+      placeholder: https://web.archive.org/web/...
+    validations:
+      required: true
+      pattern: "^https://web\\.archive\\.org/.*"
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes
+      description: Anything else relevant to this edit?
